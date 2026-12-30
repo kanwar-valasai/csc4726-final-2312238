@@ -1,0 +1,2 @@
+30 2 * * * /home/kanwar/csc4726-final-2312238/backup.sh sales238
+30 2 * * * /home/kanwar/csc4726-final-2312238/backup.sh hr238

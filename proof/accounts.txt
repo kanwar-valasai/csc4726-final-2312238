@@ -1,0 +1,10 @@
+===== USER GROUP MEMBERSHIPS =====
+uid=1001(ali238) gid=1003(ali238) groups=1003(ali238),1001(sales238)
+uid=1002(sara238) gid=1004(sara238) groups=1004(sara238),1001(sales238)
+uid=1003(omar238) gid=1005(omar238) groups=1005(omar238),1002(hr238)
+uid=1004(zara238) gid=1006(zara238) groups=1006(zara238),1002(hr238)
+
+===== DIRECTORY OWNERSHIP AND PERMISSIONS =====
+drwxrws--- 1 root sales238 4096 Dec 30 22:10 /srv/sales238
+drwxrws--- 1 root hr238 4096 Dec 30 22:10 /srv/hr238
+drwx------ 1 root root 4096 Dec 30 22:10 /srv/backups

@@ -2,3 +2,5 @@
 ls: cannot open directory '/srv/sales238': Permission denied
 
 ===== SALES DIRECTORY LONG LISTING =====
+total 0
+-rw-rw-r-- 1 ali238 sales238 33 Dec 30 22:17 target.txt

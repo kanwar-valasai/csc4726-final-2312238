@@ -1,0 +1,4 @@
+===== OMAR ACCESS ATTEMPT =====
+ls: cannot open directory '/srv/sales238': Permission denied
+
+===== SALES DIRECTORY LONG LISTING =====

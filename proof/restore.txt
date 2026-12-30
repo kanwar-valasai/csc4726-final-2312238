@@ -1,0 +1,10 @@
+===== SALES DIRECTORY AFTER DELETION =====
+total 0
+
+===== SALES DIRECTORY AFTER RESTORATION =====
+total 0
+-rw-rw-r-- 1 ali238 sales238 33 Dec 30 22:17 target.txt
+
+===== RESTORED FILE CONTENTS =====
+sales target 100
+checked by sara

@@ -1,119 +1,59 @@
-# CSC 4726 Final Project – Mini Office Server
 
-## My Information
 
-- **Name:** Kanwar Lal
-- **Registration Number:** 2312238
-- **Section:** D
-- **Registration Suffix (N):** 238
-- **GitHub:** kanwar-valasai
+# Mini Office Server
 
-## Project Overview
+**Name:** Kanwar Lal  
+**Registration No:** 2312238  
+**Section:** D
 
-This project implements a basic Mini Office Server using Ubuntu Linux on WSL2. It provides separate departments for Sales and HR, manages user accounts and group permissions, creates compressed backups, and schedules automatic nightly backups using cron.
+This is my final project for Systems and Network Administration (CSC 4726). In this project, I created a small office server using Ubuntu on WSL2.
 
-## 1. User and Group Management
+The server has two departments, Sales and HR. Each department has its own users and folder.
 
-The setup script creates two department groups:
+**Sales users:**
+- ali238
+- sara238
 
-- sales238
-- hr238
+**HR users:**
+- omar238
+- zara238
 
-It creates four users:
+## Project Files
 
-| User | Department |
-|---|---|
-| ali238 | Sales |
-| sara238 | Sales |
-| omar238 | HR |
-| zara238 | HR |
+- **setup.sh:** This file creates the department groups, user accounts and folders. It also sets the required permissions for each folder.
+- **backup.sh:** This file takes compressed backups of the department folders and saves them in `/srv/backups`.
+- **crontab.txt:** This file contains the commands used to schedule automatic backups every day at 2:30 AM.
+- **README.md:** This file contains information about the project and how to run it.
 
-Department directories:
+## Proof Folder
 
-- `/srv/sales238`
-- `/srv/hr238`
+The proof folder contains the results of the tests performed during the project.
 
-Both directories use permission `2770`. The setgid bit ensures newly created files inherit the directory's group.
+- **accounts.txt:** Shows the created users, their groups and folder permissions.
+- **access.txt:** Shows the access test between Sales and HR users.
+- **backup.txt:** Shows the backup script tests and the contents of the backup archive.
+- **cron.txt:** Shows the cron service status and scheduled backup commands.
+- **restore.txt:** Shows the deleted file being restored from the backup.
 
-The backup directory `/srv/backups` is owned by root and has permission `700`.
+## How to Run
 
-Run the setup script:
+First, run the setup script:
 
 ```bash
 sudo ./setup.sh 238
 ```
 
-## 2. Access Control
-
-Sales users can access the Sales directory, while HR users can access the HR directory.
-
-Users outside a department cannot access that department's directory.
-
-The access-control test demonstrates that `omar238` cannot access `/srv/sales238`.
-
-## 3. Backup Management
-
-The `backup.sh` script creates compressed `.tar.gz` archives of department directories.
-
-Example:
+To take a backup:
 
 ```bash
 sudo ./backup.sh sales238
 sudo ./backup.sh hr238
 ```
 
-Backups are stored in:
+Both departments are scheduled for automatic backups every day at 2:30 AM.
 
-```text
-/srv/backups/
-```
+I also tested the folder permissions, backup creation and file restoration to check that everything was working correctly.
 
-The script checks whether a team argument is provided and whether the requested department directory exists.
+This project helped me understand Linux users, groups, permissions, backup scripts and cron scheduling.
 
-## 4. Automatic Backup Scheduling
-
-The root crontab schedules both department backups every day at 2:30 AM.
-
-```cron
-30 2 * * * /home/kanwar/csc4726-final-2312238/backup.sh sales238
-30 2 * * * /home/kanwar/csc4726-final-2312238/backup.sh hr238
-```
-
-The cron service must be running for scheduled backups to execute.
-
-## 5. Backup Restoration
-
-The restoration test demonstrates recovery of a deleted Sales file from its compressed backup.
-
-Restore command:
-
-```bash
-sudo tar -xzf /srv/backups/sales238_$(date +%F).tar.gz -C /
-```
-
-The restored file is:
-
-```text
-/srv/sales238/target.txt
-```
-
-Its original contents were verified after restoration.
-
-## 6. Proof and Evidence
-
-The `proof/` directory contains:
-
-- `accounts.txt` – user, group and directory configuration.
-- `access.txt` – department access-control testing.
-- `backup.txt` – backup script testing and archive contents.
-- `cron.txt` – cron service status and root crontab.
-- `restore.txt` – deleted-file restoration evidence.
-
-## 7. Backup Strategy
-
-In a real office environment, backups should follow the 3-2-1 principle: maintain three copies of important data, use two different storage types, and keep one copy off-site. Backup archives should also be tested regularly to confirm that files can be restored successfully.
-
-## Conclusion
-
-The Mini Office Server demonstrates Linux user and group administration, directory permissions, compressed backups, cron scheduling, and file restoration using Ubuntu.
 
